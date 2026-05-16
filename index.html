@@ -1,0 +1,1228 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ferramenta de apoio ao capítulo 8</title>
+  <script src="https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f3efe7;
+      --card: #fffaf1;
+      --ink: #1f2a2e;
+      --muted: #5a676d;
+      --line: #d8ccb9;
+      --accent: #1c4e63;
+      --soft: #e9f4fb;
+      --ok: #2f7d32;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Inter", "Avenir Next", "Trebuchet MS", sans-serif;
+      color: var(--ink);
+      background: #fafafa;
+      padding: 24px;
+    }
+
+    .wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: grid;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border: none;
+      border-radius: 0;
+      padding: 16px;
+      box-shadow: none;
+    }
+
+    .hero {
+      padding: 14px;
+      background: #fff;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.2rem, 2.8vw, 1.9rem);
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+    }
+
+    p { margin: 0; }
+
+    .small {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    button, select, textarea {
+      border: 1px solid #e0e0e0;
+      border-radius: 4px;
+      padding: 9px 10px;
+      font-size: 0.95rem;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    button {
+      border: 1px solid #e0e0e0;
+      background: #f5f5f5;
+      color: var(--ink);
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    button:hover { background: #efefef; }
+
+    .progress {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .question {
+      margin: 10px 0;
+      font-size: 1rem;
+      line-height: 1.45;
+    }
+
+    .legend {
+      margin-top: 10px;
+      border: none;
+      border-radius: 0;
+      background: #fff;
+      padding: 10px;
+      font-size: 0.88rem;
+      color: #666;
+      line-height: 1.5;
+    }
+
+    .legend strong {
+      display: block;
+      margin-top: 8px;
+      margin-bottom: 4px;
+      color: var(--ink);
+    }
+
+    .legend strong:first-of-type {
+      margin-top: 0;
+    }
+
+    .legend li {
+      margin-bottom: 4px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 120px;
+      resize: none;
+      font-family: inherit;
+      overflow: hidden;
+    }
+
+    .topics {
+      margin-top: 10px;
+      border: none;
+      background: #fff;
+      border-radius: 0;
+      padding: 10px;
+      display: none;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
+    .timeline {
+      margin-top: 12px;
+      display: grid;
+      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      align-items: start;
+    }
+
+    .moment {
+      border: none;
+      border-radius: 0;
+      background: #fff;
+      padding: 12px;
+      position: relative;
+      border-bottom: 1px solid #e0e0e0;
+      display: grid;
+      grid-template-rows: 44px 72px auto;
+      align-content: start;
+    }
+
+    .moment h3 {
+      margin: 0 0 10px 0;
+      font-size: 0.98rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: var(--ink);
+      min-height: 44px;
+      text-align: center;
+      width: 100%;
+    }
+
+    .moment .small {
+      min-height: 72px;
+      margin-bottom: 6px;
+    }
+
+    .moment-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.35em;
+      padding: 0.15rem 0.45rem;
+      border-radius: 999px;
+      background: var(--soft);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 1rem;
+      line-height: 1;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: none;
+    }
+
+    .moment-badge .t-main,
+    .moment-badge .t-index {
+      font-size: 1em;
+      font-weight: 800;
+      line-height: 1;
+      vertical-align: baseline;
+      position: static;
+      bottom: auto;
+    }
+
+    .t-index {
+      font-size: 0.6em !important;
+      font-weight: 800 !important;
+      margin-left: 2px !important;
+      display: inline-block !important;
+      line-height: 1 !important;
+      position: relative !important;
+      top: 0.35em !important;
+    }
+
+    .moment-badge sub {
+      font-size: 0.65em;
+      font-weight: 800;
+      margin-left: 2px;
+      vertical-align: sub;
+      display: inline;
+      position: relative;
+      bottom: -2px;
+    }
+
+    .momento-0,
+    .momento-1,
+    .momento-2 {
+      border: none;
+      background: #fff;
+    }
+
+    .t {
+      margin-top: 8px;
+      border: 2px solid var(--accent);
+      border-radius: 4px;
+      background: #fff;
+      overflow: hidden;
+      padding: 0;
+      margin-bottom: 12px;
+      min-height: 160px;
+      display: grid;
+      grid-template-rows: auto auto 1fr;
+    }
+
+    .bank-block {
+      margin-top: 12px;
+      border: none;
+      border-radius: 0;
+      background: #fff;
+      padding: 0;
+      margin-bottom: 8px;
+      display: grid;
+      gap: 4px;
+      align-content: start;
+    }
+
+    .bank-title {
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--ink);
+      margin-bottom: 8px;
+      padding: 4px 0;
+      border-bottom: 2px solid #e0e0e0;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      text-align: center;
+      min-height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tsub {
+      font-size: 0.8em;
+      font-weight: 800;
+      line-height: 0;
+      vertical-align: -0.35em;
+      margin-left: 1px;
+    }
+
+    .tsub-soft {
+      font-size: 0.8em;
+      font-weight: 500;
+      line-height: 0;
+      vertical-align: -0.35em;
+      margin-left: 1px;
+    }
+
+    .t-title {
+      font-weight: 700;
+      font-size: 0.85rem;
+      margin-bottom: 0;
+      text-align: center;
+      color: #fff;
+      background: var(--accent);
+      padding: 8px 10px;
+      letter-spacing: 0.4px;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-transform: uppercase;
+      line-height: 1.3;
+    }
+
+    .t-topheads {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      margin-bottom: 0;
+      border-left: 2px solid var(--accent);
+      border-right: 2px solid var(--accent);
+      border-top: 2px solid var(--accent);
+      min-height: 34px;
+    }
+
+    .t-tophead {
+      padding: 6px 10px;
+      text-align: center;
+      font-size: 0.74rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      border-right: 2px solid var(--accent);
+      background: var(--soft);
+    }
+
+    .t-tophead:last-child {
+      border-right: none;
+      background: #fef4ee;
+      color: #8a4b00;
+    }
+
+    .t-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: none;
+      min-height: auto;
+      border: 2px solid var(--accent);
+    }
+
+    .t-col {
+      padding: 12px 10px;
+      font-size: 0.88rem;
+      text-align: center;
+      border-right: 2px solid var(--accent);
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f7fcff;
+    }
+
+    .t-col:last-child {
+      border-right: none;
+      background: #fffaf6;
+    }
+
+    .t-col.empty {
+      background: #fafafa;
+    }
+
+    .t-empty {
+      display: inline-block;
+      margin-top: 0;
+      padding: 2px 4px;
+      background: transparent;
+      color: #888;
+      font-size: 0.88rem;
+      font-weight: 400;
+    }
+
+    .t-col:first-child { border-right: 2px solid var(--accent); }
+
+    .t-value {
+      font-weight: 400;
+      font-size: 1.05rem;
+      color: var(--ink);
+      letter-spacing: 0.2px;
+    }
+
+    .ok {
+      color: var(--ok);
+      font-weight: 600;
+      margin-top: 8px;
+    }
+    .warn {
+      color: #8a4b00;
+      font-weight: 600;
+      margin-top: 8px;
+    }
+
+    .blocker {
+      display: none;
+      margin-top: 10px;
+      border: 2px solid #c62828;
+      background: #fff1f1;
+      color: #7f1d1d;
+      border-radius: 12px;
+      padding: 14px;
+      box-shadow: 0 8px 18px rgba(198, 40, 40, 0.12);
+    }
+
+    .blocker strong {
+      display: block;
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="card hero">
+      <h1>Ferramenta de apoio ao capítulo 8</h1>
+      <p class="small" style="margin-top: 6px;"><strong>Percursos académicos:</strong> Mestrado em Economia Monetária, Bancária e Financeira (<a href="https://www.eeg.uminho.pt/pt/estudar/mestrados/Paginas/economia-monetaria,-bancaria-e-financeira.aspx" target="_blank" rel="noopener noreferrer" style="color: var(--muted); text-decoration: none; border-bottom: 1px dotted #aab3b8;">MEMBF</a>), Mestrado em Economia Industrial e da Empresa (<a href="https://www.eeg.uminho.pt/pt/estudar/mestrados/Paginas/economia-industrial-e-da-empresa.aspx" target="_blank" rel="noopener noreferrer" style="color: var(--muted); text-decoration: none; border-bottom: 1px dotted #aab3b8;">MEIE</a>), Mestrado em Economia (<a href="https://www.eeg.uminho.pt/pt/estudar/mestrados/Paginas/economia.aspx" target="_blank" rel="noopener noreferrer" style="color: var(--muted); text-decoration: none; border-bottom: 1px dotted #aab3b8;">ME</a>) e Mestrado em Finanças (<a href="https://www.eeg.uminho.pt/pt/estudar/mestrados/Paginas/financas.aspx" target="_blank" rel="noopener noreferrer" style="color: var(--muted); text-decoration: none; border-bottom: 1px dotted #aab3b8;">MF</a>).</p>
+      <p class="small" style="margin-top: 2px;">Ferramenta pedagógica desenvolvida no âmbito da unidade curricular de Tópicos de Economia Bancária, no ano letivo 25/26.</p>
+      <p class="small">Exercícios apresentados na perspetiva do banco, organizados em três momentos: t<sub class="tsub-soft">0</sub> (antes da compensação), t<sub class="tsub-soft">1</sub> (durante a compensação) e t<sub class="tsub-soft">2</sub> (após a compensação).</p>
+      <div style="margin-top: 18px; padding: 14px 18px; background: var(--soft); border-left: 4px solid var(--accent); border-radius: 6px; display: flex; align-items: center; gap: 14px;">
+        <div style="width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; font-weight: 800; flex-shrink: 0;">PF</div>
+        <div>
+          <div style="font-size: 1rem; font-weight: 700; color: var(--accent);">
+            <span style="display: inline-flex; align-items: center; gap: 8px; color: var(--accent);">
+              <a href="https://www.linkedin.com/in/pedroadgferreira/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de Pedro Ferreira" style="width: 18px; height: 18px; border-radius: 3px; background: #0a66c2; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 800; line-height: 1; text-decoration: none;">in</a>
+              Pedro Ferreira
+            </span>
+          </div>
+          <div style="font-size: 0.82rem; color: var(--muted); margin-top: 2px;">
+            Contacto institucional: <a href="mailto:d13913@eeg.uminho.pt" style="color: var(--muted); text-decoration: none; border-bottom: 1px dotted #aaa;">d13913@eeg.uminho.pt</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Exercícios</h2>
+      <div class="row">
+        <label class="small">Nível:
+          <select id="level">
+            <option value="facil">Fácil</option>
+            <option value="medio">Médio</option>
+            <option value="dificil">Difícil</option>
+          </select>
+        </label>
+        <label class="small">Operação (opcional):
+          <select id="operation">
+            <option value="todas">Todas as operações</option>
+            <option value="cheques_compensacao">Cheques e compensação</option>
+            <option value="depositos_levantamentos">Depósitos e levantamentos</option>
+            <option value="interbancario_liquidez">Mercado interbancário e liquidez</option>
+            <option value="emprestimo_transferencia">Empréstimo com transferência entre bancos</option>
+            <option value="reservas_obrigatorias">Variação de reservas obrigatórias</option>
+            <option value="capital_proprio">Capital próprio</option>
+            <option value="titulos">Compra e venda de títulos</option>
+            <option value="liquidez_solvencia">Liquidez versus solvência</option>
+          </select>
+        </label>
+        <button id="prev">Anterior</button>
+        <button id="next">Seguinte</button>
+        <button id="regen">Regenerar valores</button>
+        <button id="show">Mostrar tópicos de solução</button>
+        <button id="pdf">Exportar PDF</button>
+        <span id="progress" class="progress"></span>
+      </div>
+
+      <div class="legend small" id="timeLegend">
+        <strong>Como ler os momentos:</strong><br>
+        - Compensação: apuramento do saldo líquido entre bancos no contexto da câmara de compensação.<br>
+        - Passam por compensação: pagamentos interbancários compensáveis (ex.: cheques e transferências entre bancos).<br>
+        - Não passam por compensação: operações internas/estruturais (ex.: capital próprio, imparidades, comissões e juros internos).<br>
+        - t<sub class="tsub-soft">0</sub>: antes da compensação (ordens/movimentos ainda não liquidados em definitivo).<br>
+        - t<sub class="tsub-soft">1</sub>: durante a compensação (apuramento do saldo líquido entre bancos).<br>
+        - t<sub class="tsub-soft">2</sub>: após a compensação (efeito final no balanço e nas reservas).<br>
+        - Nota: nem todas as operações envolvem compensação (ex.: aumento/redução de capital próprio).<br>
+        <br>
+        <strong>Como ler Débito e Crédito:</strong><br>
+        - Débito e crédito não significam "bom" ou "mau"; são lados do registo contabilístico.<br>
+        - Em regra: Ativo aumenta a débito e diminui a crédito; Passivo/Capital próprio aumentam a crédito e diminuem a débito.<br>
+        - Cada operação tem de manter o equilíbrio: total de débitos = total de créditos.<br>
+        - Com sinais: ou aparecem sinais opostos entre contas (um efeito positivo e outro negativo), ou aparecem no mesmo sentido em contas diferentes; em ambos os casos, o balanço fica equilibrado porque os montantes em débito e crédito são iguais.
+      </div>
+
+      <div class="question" id="question"></div>
+      <label class="small" for="answer">Resposta do estudante:</label>
+      <textarea id="answer"></textarea>
+
+      <div id="topics" class="topics"></div>
+      <div id="timeline" class="timeline" style="display:none;"></div>
+      <div id="note" class="ok"></div>
+    </section>
+  </div>
+
+  <script>
+    const money = new Intl.NumberFormat("pt-PT", {
+      style: "currency",
+      currency: "EUR",
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+      useGrouping: true
+    });
+
+    function exCheque(v, id) {
+      return {
+        operation: "cheques_compensacao",
+        question: `Exercício: Explique o efeito no balanço do Banco A e do Banco B quando um cheque de ${v} € é transferido de A para B. Distinga t0, t1 e t2.`,
+        topics: [
+          "t0: sem impacto final em reservas; existe apenas ordem de pagamento pendente.",
+          "t1: na compensação, apura-se o saldo líquido entre bancos.",
+          "t2: no banco pagador diminuem reservas e depósitos; no banco recebedor aumentam reservas e depósitos.",
+          "A variação crítica após compensação verifica-se nas reservas no banco central."
+        ],
+        timeline: [
+          {
+            moment: "t0 - Antes da compensação",
+            explain: "Cheque emitido e pendente de compensação.",
+            entries: [
+              { bank: "Banco A", account: "Operações em compensação", debit: v, credit: 0 },
+              { bank: "Banco A", account: "Depósitos à ordem de clientes", debit: 0, credit: v },
+              { bank: "Banco B", account: "Operações em compensação", debit: 0, credit: 0 },
+              { bank: "Banco B", account: "Depósitos à ordem de clientes", debit: 0, credit: 0 }
+            ]
+          },
+          {
+            moment: "t1 - Compensação",
+            explain: "A câmara de compensação apura o saldo líquido entre bancos.",
+            entries: [
+              { bank: "Banco A", account: "Reservas no banco central", debit: 0, credit: v },
+              { bank: "Banco A", account: "Operações em compensação", debit: v, credit: 0 },
+              { bank: "Banco B", account: "Reservas no banco central", debit: v, credit: 0 },
+              { bank: "Banco B", account: "Operações em compensação", debit: 0, credit: v }
+            ]
+          },
+          {
+            moment: "t2 - Após compensação",
+            explain: "Liquidação final das reservas concluída.",
+            entries: [
+              { bank: "Banco A", account: "Depósitos à ordem de clientes", debit: v, credit: 0 },
+              { bank: "Banco A", account: "Reservas no banco central", debit: 0, credit: v },
+              { bank: "Banco B", account: "Depósitos à ordem de clientes", debit: 0, credit: v },
+              { bank: "Banco B", account: "Reservas no banco central", debit: v, credit: 0 }
+            ]
+          }
+        ]
+      };
+    }
+
+    function exLevantamento(l, d, id) {
+      const liquido = l - d;
+      return {
+        operation: "depositos_levantamentos",
+        question: `Exercício: No Banco C ocorrem um levantamento de ${l} € e um depósito de ${d} €. Analise os momentos temporais e o impacto líquido final.`,
+        topics: [
+          `Resultado líquido de caixa: -${liquido} €.`,
+          `O passivo de depósitos reduz-se em ${liquido} € no efeito líquido.`,
+          "O banco deve avaliar a posição de liquidez imediata após o fecho."
+        ],
+        timeline: [
+          {
+            moment: "t0 - Durante o dia",
+            explain: "Movimentos registados antes do apuramento líquido.",
+            entries: [
+              { account: "Caixa e reservas", debit: d, credit: l },
+              { account: "Depósitos à ordem de clientes", debit: l, credit: d }
+            ]
+          },
+          {
+            moment: "t1 - Fecho interno",
+            explain: "Apuramento líquido dos movimentos no banco.",
+            entries: [
+              { account: "Caixa e reservas", debit: 0, credit: liquido },
+              { account: "Depósitos à ordem de clientes", debit: liquido, credit: 0 }
+            ]
+          },
+          {
+            moment: "t2 - Após fecho",
+            explain: "Posição final com menor liquidez e menor passivo de depósitos.",
+            entries: [
+              { account: "Saldo líquido de caixa", debit: 0, credit: liquido },
+              { account: "Saldo líquido de depósitos", debit: liquido, credit: 0 }
+            ]
+          }
+        ]
+      };
+    }
+
+    function exSaidaDepositos(v, juros, id) {
+      return {
+        operation: "interbancario_liquidez",
+        question: `Exercício: O Banco L sofre uma saída inesperada de depósitos de ${v} € e recompõe liquidez via mercado interbancário. Explique t0, t1 e t2.`,
+        topics: [
+          "t0: saída de depósitos pressiona reservas e liquidez.",
+          "t1: recurso ao interbancário recompõe reservas para cumprir liquidação.",
+          "t2: liquidez estabiliza, mas aumenta o passivo interbancário e o custo financeiro."
+        ],
+        timeline: [
+          {
+            moment: "t0 - Choque inicial",
+            explain: "Saída de depósitos reduz liquidez do banco.",
+            entries: [
+              { account: "Depósitos à ordem de clientes", debit: v, credit: 0 },
+              { account: "Reservas no banco central", debit: 0, credit: v }
+            ]
+          },
+          {
+            moment: "t1 - Financiamento interbancário",
+            explain: "Entrada de fundos no mercado monetário.",
+            entries: [
+              { account: "Reservas no banco central", debit: v, credit: 0 },
+              { account: "Empréstimos interbancários obtidos", debit: 0, credit: v }
+            ]
+          },
+          {
+            moment: "t2 - Após compensação",
+            explain: "A liquidez é preservada com custo financeiro adicional.",
+            entries: [
+              { account: "Encargos financeiros (juros)", debit: juros, credit: 0 },
+              { account: "Caixa/Reservas", debit: 0, credit: juros }
+            ]
+          }
+        ]
+      };
+    }
+
+    function exEmprestimoTransferencia(v, id) {
+      return {
+        operation: "emprestimo_transferencia",
+        question: `Exercício: Um cliente usa ${v} € de um novo empréstimo no Banco F para liquidar dívida no Banco G. Distinga os efeitos em t0, t1 e t2.`,
+        topics: [
+          "No Banco F, a concessão inicial aumenta ativo (empréstimo) e passivo (depósito).",
+          "Na transferência para o Banco G, há saída de reservas no Banco F e entrada no Banco G.",
+          "Após compensação, o Banco F tem menos liquidez e o Banco G regulariza o crédito anterior."
+        ],
+        timeline: [
+          {
+            moment: "t0 - Concessão do empréstimo",
+            explain: "Registo inicial no Banco F.",
+            entries: [
+              { bank: "Banco F", account: "Empréstimos a clientes", debit: v, credit: 0 },
+              { bank: "Banco F", account: "Depósitos à ordem de clientes", debit: 0, credit: v },
+              { bank: "Banco G", account: "Sem movimento neste momento", debit: 0, credit: 0 }
+            ]
+          },
+          {
+            moment: "t1 - Transferência para Banco G",
+            explain: "Compensação entre bancos com saída de reservas do Banco F.",
+            entries: [
+              { bank: "Banco F", account: "Depósitos à ordem de clientes", debit: v, credit: 0 },
+              { bank: "Banco F", account: "Reservas no banco central", debit: 0, credit: v },
+              { bank: "Banco G", account: "Reservas no banco central", debit: v, credit: 0 },
+              { bank: "Banco G", account: "Valores a regularizar", debit: 0, credit: v }
+            ]
+          },
+          {
+            moment: "t2 - Após compensação",
+            explain: "Banco G reconhece recebimento e extingue exposição anterior.",
+            entries: [
+              { bank: "Banco F", account: "Empréstimos a clientes", debit: v, credit: 0 },
+              { bank: "Banco F", account: "Reservas no banco central", debit: 0, credit: v },
+              { bank: "Banco G", account: "Reservas no banco central", debit: v, credit: 0 },
+              { bank: "Banco G", account: "Empréstimos a receber", debit: 0, credit: v }
+            ]
+          }
+        ]
+      };
+    }
+
+    function exTriplaPressao(v, req, id) {
+      return {
+        operation: "reservas_obrigatorias",
+        question: `Exercício: Analise a interação temporal entre saída de depósitos, concessão de crédito e aumento da reserva obrigatória. Use ${v} € como referência da saída líquida.`,
+        topics: [
+          "As três forças pressionam reservas de forma cumulativa.",
+          "Após compensação, o banco pode ficar abaixo do requisito regulamentar.",
+          "Ajustes possíveis: vender títulos, captar interbancário, reduzir novo crédito.",
+          "O risco depende do momento em que cada operação entra no ciclo de compensação."
+        ],
+        timeline: [
+          {
+            moment: "t0 - Antes da compensação",
+            explain: "Concessão de crédito e saída de depósitos reduzem folga de liquidez.",
+            entries: [
+              { account: "Empréstimos a clientes", debit: v, credit: 0 },
+              { account: "Depósitos à ordem de clientes", debit: 0, credit: v }
+            ]
+          },
+          {
+            moment: "t1 - Compensação e requisito prudencial",
+            explain: "Saídas líquidas coincidem com aumento da exigência de reservas.",
+            entries: [
+              { account: "Reservas obrigatórias (necessidade)", debit: req, credit: 0 },
+              { account: "Défice de reservas", debit: 0, credit: req }
+            ]
+          },
+          {
+            moment: "t2 - Após compensação",
+            explain: "Banco corrige défice para cumprir regra prudencial.",
+            entries: [
+              { account: "Reservas no banco central", debit: req, credit: 0 },
+              { account: "Empréstimos interbancários obtidos", debit: 0, credit: req }
+            ]
+          }
+        ]
+      };
+    }
+
+    function exLiquidezSolvencia(caixa, perda, id) {
+      return {
+        operation: "liquidez_solvencia",
+        question: `Exercício: Diferencie problema de liquidez e problema de solvência quando há pressão de caixa de ${caixa} € e perdas potenciais de ${perda} €.`,
+        topics: [
+          "Liquidez: falta de caixa/reservas no curto prazo com possível capital ainda positivo.",
+          "Solvência: perdas no ativo reduzem capital próprio e podem gerar situação patrimonial negativa.",
+          "A compensação revela a necessidade imediata de fundos; a solvência depende da qualidade estrutural do balanço."
+        ],
+        timeline: [
+          {
+            moment: "t0 - Deteção do problema",
+            explain: "Saídas de caixa expõem fragilidade de liquidez.",
+            entries: [
+              { account: "Reservas no banco central", debit: 0, credit: caixa },
+              { account: "Depósitos à ordem de clientes", debit: caixa, credit: 0 }
+            ]
+          },
+          {
+            moment: "t1 - Compensação",
+            explain: "Sem fundos próprios suficientes, o banco recorre a financiamento de emergência.",
+            entries: [
+              { account: "Reservas no banco central", debit: caixa, credit: 0 },
+              { account: "Financiamento do banco central", debit: 0, credit: caixa }
+            ]
+          },
+          {
+            moment: "t2 - Após compensação",
+            explain: "Se as perdas forem estruturais, o problema evolui para solvência.",
+            entries: [
+              { account: "Perdas em empréstimos", debit: perda, credit: 0 },
+              { account: "Capital próprio", debit: 0, credit: perda }
+            ]
+          }
+        ]
+      };
+    }
+
+    function exCapitalProprio(valor, id, nivel) {
+      return {
+        operation: "capital_proprio",
+        question: `Exercício ${nivel}${id}: O banco regista uma variação de capital próprio de ${valor} € (aumento ou redução). Explique os efeitos em t0, t1 e t2 e justifique por que motivo esta operação não passa por compensação.`,
+        topics: [
+          "Capital próprio é rubrica estrutural do balanço e não um fluxo de compensação interbancária.",
+          "Não há câmara de compensação a apurar saldo líquido desta operação.",
+          "O efeito contabilístico mantém sempre o equilíbrio: débitos totais = créditos totais.",
+          "A análise temporal ajuda a distinguir decisão, registo e posição final no balanço."
+        ],
+        timeline: [
+          {
+            moment: "t0 - Decisão e registo inicial",
+            explain: "A operação é preparada internamente e validada pelos órgãos competentes.",
+            entries: [
+              { account: "Operações a regularizar", debit: valor, credit: 0 },
+              { account: "Capital próprio", debit: 0, credit: valor }
+            ]
+          },
+          {
+            moment: "t1 - Processamento interno",
+            explain: "Não existe compensação interbancária.",
+            entries: [
+              { account: "Operações a regularizar", debit: 0, credit: valor },
+              { account: "Capital próprio", debit: valor, credit: 0 }
+            ]
+          },
+          {
+            moment: "t2 - Posição final",
+            explain: "Balanço atualizado com impacto estrutural no capital próprio.",
+            entries: [
+              { account: "Ativo/Passivo de contrapartida", debit: valor, credit: 0 },
+              { account: "Capital próprio", debit: 0, credit: valor }
+            ]
+          }
+        ]
+      };
+    }
+
+    function exTitulos(compra, venda, id, nivel) {
+      return {
+        operation: "titulos",
+        question: `Exercício ${nivel}${id}: O banco compra títulos por ${compra} € e vende títulos por ${venda} € no mesmo período. Explique o efeito temporal e o impacto final no balanço.`,
+        topics: [
+          "Compra de títulos aumenta carteira de ativos e reduz liquidez imediata.",
+          "Venda de títulos reduz carteira e aumenta liquidez.",
+          "O efeito líquido depende da diferença entre compra e venda.",
+          "Estas operações podem ser liquidadas em sistemas diferentes e não equivalem automaticamente a compensação bancária multilateral."
+        ],
+        timeline: [
+          {
+            moment: "t0 - Registo das ordens",
+            explain: "Compra e venda registadas em carteira de negociação.",
+            entries: [
+              { account: "Títulos em carteira", debit: compra, credit: venda },
+              { account: "Caixa/Reservas", debit: venda, credit: compra }
+            ]
+          },
+          {
+            moment: "t1 - Liquidação",
+            explain: "Liquidação financeira das operações de títulos.",
+            entries: [
+              { account: "Caixa/Reservas", debit: venda, credit: compra },
+              { account: "Conta de liquidação de títulos", debit: compra, credit: venda }
+            ]
+          },
+          {
+            moment: "t2 - Posição final",
+            explain: "A carteira e a liquidez refletem o efeito líquido das duas operações.",
+            entries: [
+              { account: "Efeito líquido em títulos", debit: Math.max(compra - venda, 0), credit: Math.max(venda - compra, 0) },
+              { account: "Efeito líquido em caixa", debit: Math.max(venda - compra, 0), credit: Math.max(compra - venda, 0) }
+            ]
+          }
+        ]
+      };
+    }
+
+    function exReservaObrigatoria(valor, id, nivel) {
+      return {
+        operation: "reservas_obrigatorias",
+        question: `Exercício ${nivel}${id}: O regulador aumenta a exigência de reservas obrigatórias em ${valor} €. Explique os ajustamentos do banco em t0, t1 e t2.`,
+        topics: [
+          "A exigência adicional reduz a margem de liquidez disponível para outras operações.",
+          "O banco ajusta reservas no banco central para cumprir o novo requisito.",
+          "Pode existir recurso a interbancário ou venda de ativos para obter liquidez.",
+          "A operação é de natureza prudencial e não é uma compensação de pagamentos entre bancos."
+        ],
+        timeline: [
+          {
+            moment: "t0 - Novo requisito anunciado",
+            explain: "Banco estima o défice face à nova exigência.",
+            entries: [
+              { account: "Necessidade de reservas obrigatórias", debit: valor, credit: 0 },
+              { account: "Défice de reservas", debit: 0, credit: valor }
+            ]
+          },
+          {
+            moment: "t1 - Ajustamento de liquidez",
+            explain: "Banco recompõe reservas para cumprir o requisito.",
+            entries: [
+              { account: "Reservas no banco central", debit: valor, credit: 0 },
+              { account: "Recursos obtidos (interbancário/venda ativos)", debit: 0, credit: valor }
+            ]
+          },
+          {
+            moment: "t2 - Cumprimento final",
+            explain: "Requisito prudencial cumprido e refletido no balanço.",
+            entries: [
+              { account: "Défice de reservas", debit: valor, credit: 0 },
+              { account: "Necessidade de reservas obrigatórias", debit: 0, credit: valor }
+            ]
+          }
+        ]
+      };
+    }
+
+    function randStep(min, max, step) {
+      const span = Math.floor((max - min) / step);
+      return min + Math.floor(Math.random() * (span + 1)) * step;
+    }
+
+    function buildWorkbookRandom() {
+      const plans = {
+        facil: ["cheque", "levantamento", "reserva", "capital", "titulos", "cheque", "levantamento", "reserva", "capital", "titulos", "cheque", "levantamento", "reserva", "capital", "titulos", "cheque", "levantamento", "reserva", "capital", "titulos"],
+        medio: ["saida", "emprestimo", "reserva", "capital", "titulos", "saida", "emprestimo", "reserva", "capital", "titulos", "saida", "emprestimo", "reserva", "capital", "titulos", "saida", "emprestimo", "reserva", "capital", "titulos"],
+        dificil: ["tripla", "liqsov", "reserva", "capital", "titulos", "saida", "emprestimo", "tripla", "liqsov", "titulos", "capital", "reserva", "saida", "emprestimo", "tripla", "liqsov", "reserva", "capital", "titulos", "tripla"]
+      };
+
+      const mapLevel = {
+        facil: "F",
+        medio: "M",
+        dificil: "D"
+      };
+
+      const out = { facil: [], medio: [], dificil: [] };
+
+      Object.keys(plans).forEach(level => {
+        plans[level].forEach((kind, idx) => {
+          const id = idx + 1;
+          let ex;
+
+          if (kind === "cheque") ex = exCheque(randStep(100, level === "facil" ? 5000 : 20000, 50), id);
+          if (kind === "levantamento") {
+            const l = randStep(level === "facil" ? 1000 : 4000, level === "facil" ? 12000 : 30000, 100);
+            const d = randStep(200, Math.max(500, l - 300), 100);
+            ex = exLevantamento(l, d, id);
+          }
+          if (kind === "reserva") ex = exReservaObrigatoria(randStep(level === "facil" ? 500 : 2500, level === "dificil" ? 30000 : 12000, 100), id, mapLevel[level]);
+          if (kind === "capital") ex = exCapitalProprio(randStep(level === "facil" ? 1000 : 6000, level === "dificil" ? 50000 : 20000, 100), id, mapLevel[level]);
+          if (kind === "titulos") {
+            const compra = randStep(level === "facil" ? 2000 : 10000, level === "dificil" ? 150000 : 60000, 100);
+            const venda = randStep(1000, Math.max(1000, compra - 200), 100);
+            ex = exTitulos(compra, venda, id, mapLevel[level]);
+          }
+          if (kind === "saida") {
+            const v = randStep(level === "medio" ? 18000 : 45000, level === "dificil" ? 180000 : 90000, 100);
+            const juros = randStep(200, Math.max(200, Math.floor(v * 0.02)), 10);
+            ex = exSaidaDepositos(v, juros, id);
+          }
+          if (kind === "emprestimo") ex = exEmprestimoTransferencia(randStep(level === "medio" ? 10000 : 35000, level === "dificil" ? 180000 : 90000, 100), id);
+          if (kind === "tripla") {
+            const v = randStep(15000, level === "dificil" ? 120000 : 50000, 100);
+            const req = randStep(3000, Math.floor(v * 0.35), 100);
+            ex = exTriplaPressao(v, req, id);
+          }
+          if (kind === "liqsov") {
+            const caixa = randStep(5000, level === "dificil" ? 60000 : 25000, 100);
+            const perda = randStep(caixa + 2000, caixa * 2, 100);
+            ex = exLiquidezSolvencia(caixa, perda, id);
+          }
+
+          out[level].push(ex);
+        });
+      });
+
+      return out;
+    }
+
+    let fullWorkbook = buildWorkbookRandom();
+    let currentSet = fullWorkbook.facil;
+    let index = 0;
+
+    function setNote(message) {
+      const note = document.getElementById("note");
+      if (!message) {
+        note.textContent = "";
+        note.style.display = "none";
+        return;
+      }
+      note.textContent = message;
+      note.style.display = "block";
+    }
+
+    function applyFilters() {
+      const lvl = document.getElementById("level").value;
+      const op = document.getElementById("operation").value;
+      const base = fullWorkbook[lvl] || fullWorkbook.facil;
+      const filtered = op === "todas" ? base : base.filter(ex => ex.operation === op);
+
+      currentSet = filtered.length ? filtered : base;
+      index = 0;
+      render();
+
+      if (!filtered.length && op !== "todas") {
+        setNote("Não existem exercícios desse tipo neste nível. Foi carregado o conjunto completo do nível selecionado.");
+      }
+    }
+
+    function detectTypicalErrors(answer, ex) {
+      const text = answer.toLowerCase();
+      const errors = [];
+
+      if (!text.includes("t0") || !text.includes("t1") || !text.includes("t2")) {
+        errors.push("Não distinguiu claramente os momentos t0, t1 e t2.");
+      }
+
+      if (!(text.includes("débito") || text.includes("debito")) || !(text.includes("crédito") || text.includes("credito"))) {
+        errors.push("Não explicitou os dois lados contabilísticos: débito e crédito.");
+      }
+
+      if (ex.operation === "capital_proprio" && (text.includes("compensação") || text.includes("compensacao")) && !text.includes("não") && !text.includes("nao")) {
+        errors.push("Tratou operação de capital próprio como se passasse por compensação.");
+      }
+
+      if (ex.operation === "liquidez_solvencia" && (text.includes("igual") || text.includes("mesma coisa"))) {
+        errors.push("Confundiu liquidez com solvência.");
+      }
+
+      if ((ex.operation === "cheques_compensacao" || ex.operation === "emprestimo_transferencia") && !(text.includes("banco a") || text.includes("banco b") || text.includes("banco f") || text.includes("banco g"))) {
+        errors.push("Não separou claramente os movimentos por banco.");
+      }
+
+      return errors;
+    }
+
+    function evaluateAnswer(answer, ex) {
+      const text = answer.toLowerCase();
+      let score = 0;
+
+      if (text.includes("t0")) score += 10;
+      if (text.includes("t1")) score += 10;
+      if (text.includes("t2")) score += 10;
+      if (text.includes("débito") || text.includes("debito")) score += 10;
+      if (text.includes("crédito") || text.includes("credito")) score += 10;
+      if (text.includes("balanço") || text.includes("balanco")) score += 10;
+      if (text.includes("reservas")) score += 10;
+      if (text.includes("liquidez")) score += 10;
+
+      if (ex.operation !== "capital_proprio") {
+        if (text.includes("compensação") || text.includes("compensacao")) score += 10;
+      } else if ((text.includes("não passa") || text.includes("nao passa") || text.includes("não envolve") || text.includes("nao envolve")) && (text.includes("compensação") || text.includes("compensacao"))) {
+        score += 10;
+      }
+
+      const errors = detectTypicalErrors(answer, ex);
+      score = Math.max(0, Math.min(100, score - errors.length * 8));
+
+      return { score, errors };
+    }
+
+    function render() {
+      if (!currentSet.length) {
+        document.getElementById("progress").textContent = "Sem exercícios";
+        document.getElementById("question").textContent = "Não existem exercícios para o filtro selecionado.";
+        document.getElementById("answer").value = "";
+        document.getElementById("feedback").style.display = "none";
+        document.getElementById("topics").style.display = "none";
+        document.getElementById("topics").innerHTML = "";
+        document.getElementById("timeline").style.display = "none";
+        document.getElementById("timeline").innerHTML = "";
+        setNote("");
+        return;
+      }
+
+      const ex = currentSet[index];
+      document.getElementById("progress").textContent = `Questão ${index + 1} de ${currentSet.length}`;
+      document.getElementById("question").innerHTML = formatDisplayHtml(ex.question, "tsub-soft");
+      document.getElementById("answer").value = "";
+      autoResizeAnswer();
+      document.getElementById("topics").style.display = "none";
+      document.getElementById("topics").innerHTML = "";
+      document.getElementById("timeline").style.display = "none";
+      document.getElementById("timeline").innerHTML = "";
+      setNote("");
+    }
+
+    function showSolution() {
+      const ex = currentSet[index];
+      const answer = document.getElementById("answer").value.trim();
+      const topics = document.getElementById("topics");
+
+      const answerWords = answer.split(/\s+/).filter(Boolean).length;
+      if (answer.length < 12 || answerWords < 3) {
+        topics.style.display = "none";
+        topics.innerHTML = "";
+        document.getElementById("timeline").style.display = "none";
+        document.getElementById("timeline").innerHTML = "";
+        setNote("");
+        return;
+      }
+      topics.style.display = "block";
+      topics.innerHTML = "<strong>Tópicos de solução:</strong><br>" + ex.topics.map(t => `- ${formatDisplayHtml(t, "tsub-soft")}`).join("<br>");
+
+      const timeline = document.getElementById("timeline");
+      timeline.style.display = "grid";
+      timeline.innerHTML = ex.timeline.map((m, idx) => {
+        const momentClass = idx === 0 ? "momento-0" : idx === 1 ? "momento-1" : "momento-2";
+        const badgeLabel = idx === 0
+          ? '<span class="t-main">t</span><sub class="t-index">0</sub>'
+          : idx === 1
+            ? '<span class="t-main">t</span><sub class="t-index">1</sub>'
+            : '<span class="t-main">t</span><sub class="t-index">2</sub>';
+        const momentTitle = formatDisplayHtml(m.moment).replace(/^t<sub class="tsub">[0-2]<\/sub>\s*-\s*/i, "");
+        return `
+        <article class="moment ${momentClass}">
+          <h3><span class="moment-badge">${badgeLabel}</span>${momentTitle}</h3>
+          <div class="small">${formatDisplayHtml(m.explain)}</div>
+          ${renderMomentEntries(m.entries)}
+        </article>
+      `;
+      }).join("");
+      setNote("");
+    }
+
+    function renderT(account, debit, credit) {
+      const debitHasMovement = Number(debit) !== 0 && debit !== null && debit !== undefined;
+      const creditHasMovement = Number(credit) !== 0 && credit !== null && credit !== undefined;
+      const d = debitHasMovement ? `<span class="t-value">${formatCurrencyPT(debit)}</span>` : "";
+      const c = creditHasMovement ? `<span class="t-value">${formatCurrencyPT(credit)}</span>` : "";
+      return `
+        <div class="t">
+          <div class="t-title">${formatDisplayHtml(account)}</div>
+          <div class="t-topheads">
+            <div class="t-tophead">Débito</div>
+            <div class="t-tophead">Crédito</div>
+          </div>
+          <div class="t-grid">
+            <div class="t-col ${debitHasMovement ? "" : "empty"}">
+              <div>${d || '<span class="t-empty">Sem movimento</span>'}</div>
+            </div>
+            <div class="t-col ${creditHasMovement ? "" : "empty"}">
+              <div>${c || '<span class="t-empty">Sem movimento</span>'}</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMomentEntries(entries) {
+      const hasBankBreakdown = entries.some(e => e.bank);
+      if (!hasBankBreakdown) {
+        return entries.map(e => renderT(e.account, e.debit, e.credit)).join("");
+      }
+
+      const grouped = entries.reduce((acc, entry) => {
+        const key = entry.bank || "Banco";
+        if (!acc[key]) acc[key] = [];
+        acc[key].push(entry);
+        return acc;
+      }, {});
+
+      return Object.entries(grouped).map(([bank, bankEntries]) => `
+        <div class="bank-block">
+          <div class="bank-title">${formatDisplayHtml(bank)}</div>
+          ${bankEntries.map(e => renderT(e.account, e.debit, e.credit)).join("")}
+        </div>
+      `).join("");
+    }
+
+    function formatCurrencyPT(value) {
+      const n = Number(value);
+      if (!Number.isFinite(n)) return "";
+      const [intPart, decimalPart] = n.toFixed(2).split(".");
+      const grouped = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+      return `${grouped},${decimalPart} €`;
+    }
+
+    function formatDisplayText(text) {
+      return String(text)
+        .replace(/\bt0\b/gi, "t₀")
+        .replace(/\bt1\b/gi, "t₁")
+        .replace(/\bt2\b/gi, "t₂")
+        .replace(/\b\d{4,}(?:[.,]\d+)?\b/g, (raw) => {
+        const n = Number(raw.replace(/\./g, "").replace(",", "."));
+        if (!Number.isFinite(n)) return raw;
+        const [intPart, decimalPart] = n.toString().split(".");
+        const grouped = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        return decimalPart ? `${grouped},${decimalPart}` : grouped;
+      });
+    }
+
+    function formatDisplayHtml(text, subClass = "tsub") {
+      return formatDisplayText(text)
+        .replace(/t₀/g, `t<sub class="${subClass}">0</sub>`)
+        .replace(/t₁/g, `t<sub class="${subClass}">1</sub>`)
+        .replace(/t₂/g, `t<sub class="${subClass}">2</sub>`);
+    }
+
+    document.getElementById("level").addEventListener("change", applyFilters);
+    document.getElementById("operation").addEventListener("change", applyFilters);
+
+    document.getElementById("prev").addEventListener("click", () => {
+      index = (index - 1 + currentSet.length) % currentSet.length;
+      render();
+    });
+
+    document.getElementById("next").addEventListener("click", () => {
+      index = (index + 1) % currentSet.length;
+      render();
+    });
+
+    document.getElementById("regen").addEventListener("click", () => {
+      fullWorkbook = buildWorkbookRandom();
+      applyFilters();
+      setNote("Valores aleatórios e banco de questões regenerados para nova tentativa.");
+    });
+
+    document.getElementById("show").addEventListener("click", showSolution);
+
+    document.getElementById("pdf").addEventListener("click", () => {
+      const element = document.querySelector(".wrap");
+      const filename = "ferramenta-capitulo-8.pdf";
+
+      if (typeof html2pdf === "undefined") {
+        window.print();
+        return;
+      }
+
+      const opt = {
+        margin: [20, 20, 25, 20],
+        filename,
+        image: { type: "jpeg", quality: 0.98 },
+        html2canvas: { scale: 0.8, useCORS: true, scrollY: 0, logging: false, allowTaint: true },
+        jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
+        pagebreak: { mode: "avoid-all", avoid: ".t" }
+      };
+
+      const worker = html2pdf().set(opt).from(element);
+      
+      worker.toPdf().get("pdf").then((pdf) => {
+        const pageCount = pdf.internal.pages.length - 1;
+        for (let i = 1; i <= pageCount; i++) {
+          pdf.setPage(i);
+          pdf.setFontSize(9);
+          pdf.setTextColor(100, 100, 100);
+          pdf.text(`${i} de ${pageCount}`, pdf.internal.pageSize.getWidth() / 2, pdf.internal.pageSize.getHeight() - 10, { align: "center" });
+        }
+        pdf.save(filename);
+      });
+    });
+
+    function autoResizeAnswer() {
+      const answer = document.getElementById("answer");
+      answer.style.height = "auto";
+      answer.style.height = `${answer.scrollHeight}px`;
+    }
+
+    document.getElementById("answer").addEventListener("keydown", (event) => {
+      if (event.key === "Enter" && event.currentTarget.value.trim().length === 0) {
+        event.preventDefault();
+      }
+    });
+
+    document.getElementById("answer").addEventListener("input", autoResizeAnswer);
+
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+data,descricao,valor,saldo
+2026-01-02,Saldo inicial,0,12000
+2026-01-03,Cheque emitido fornecedor,-1450,10550
+2026-01-05,Deposito cheque cliente,2300,12850
+2026-01-07,Compra titulo XYZ,-3200,9650
+2026-01-09,Comissao de corretagem,-35,9615
+2026-01-11,Dividendos carteira ABC,180,9795
+2026-01-13,Venda titulo XYZ,4100,13895
+2026-01-14,Imposto selo operacao,-12,13883
+2026-01-16,Transferencia recebida socio,2500,16383
+2026-01-18,Aumento capital social,5000,21383
+2026-01-21,Transferencia para reserva tecnica,-1800,19583
+2026-01-23,Juros credores,74,19657
+2026-01-25,Reducao capital aprovada,-2200,17457
+2026-01-27,Compra obrigacao DEF,-6000,11457
+2026-01-29,Cupao obrigacao DEF,210,11667
+2026-01-30,Venda parcial obrigacao DEF,3400,15067
