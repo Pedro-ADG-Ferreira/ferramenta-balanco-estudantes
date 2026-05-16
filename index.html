@@ -402,7 +402,11 @@
     .warn {
       color: #8a4b00;
       font-weight: 600;
-      margin-top: 8px;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border: 1px solid #f2c97a;
+      background: #fff8e8;
+      border-radius: 8px;
     }
 
     .blocker {
@@ -939,14 +943,18 @@
     let currentSet = fullWorkbook.facil;
     let index = 0;
 
-    function setNote(message) {
+    function setNote(message, type = "ok") {
       const note = document.getElementById("note");
       if (!message) {
         note.textContent = "";
         note.style.display = "none";
+        note.classList.remove("ok", "warn");
+        note.classList.add("ok");
         return;
       }
       note.textContent = message;
+      note.classList.remove("ok", "warn");
+      note.classList.add(type === "warn" ? "warn" : "ok");
       note.style.display = "block";
     }
 
@@ -1049,12 +1057,12 @@
       const topics = document.getElementById("topics");
 
       const answerWords = answer.split(/\s+/).filter(Boolean).length;
-      if (answer.length < 12 || answerWords < 3) {
+      if (answerWords < 3) {
         topics.style.display = "none";
         topics.innerHTML = "";
         document.getElementById("timeline").style.display = "none";
         document.getElementById("timeline").innerHTML = "";
-        setNote("");
+        setNote("Escreve pelo menos 3 palavras para desbloquear os tópicos de solução.", "warn");
         return;
       }
       topics.style.display = "block";
